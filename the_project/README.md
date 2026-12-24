@@ -49,3 +49,8 @@ The application is exposed using a Kubernetes NodePort Service.
 With the configured k3d port mapping, the application is available at:
 
 http://localhost:8082/
+
+## Exercise 1.8
+
+Replaced NodePort with Ingress to access the Todo App.
+The Service now uses ClusterIP, and the application is accessible at http://localhost:8081/.
