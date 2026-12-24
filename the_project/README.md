@@ -35,3 +35,17 @@ k3d image import todo-app:1.2 -c k3s-default
 ### Deploy the application:
 
 kubectl apply -f manifest/deployment.yaml
+
+
+## Kubernetes Access
+
+The application is exposed using a Kubernetes NodePort Service.
+
+- Service: `todo-app-svc`
+- Service port: `1234`
+- Application port: `3000`
+- NodePort: `30080`
+
+With the configured k3d port mapping, the application is available at:
+
+http://localhost:8082/
