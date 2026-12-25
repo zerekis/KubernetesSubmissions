@@ -18,3 +18,11 @@ kubectl logs -f deployment/log-output
 
 Added an HTTP endpoint that returns the latest timestamp and the same UUID.
 Added a Kubernetes Service and Ingress to access the application through a browser.
+
+
+## Exercise 1.9
+
+The Ingress now routes requests to both Log output and Ping-pong applications.
+
+- `/` routes to Log output.
+- `/pingpong` routes to Ping-pong.
