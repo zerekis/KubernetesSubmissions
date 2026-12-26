@@ -1,21 +1,27 @@
 const { randomUUID } = require("node:crypto");
 const http = require("node:http");
+const fs = require("node:fs");
 
-const randomString = randomUUID();
-let timestamp;
+const logFile = "/app/files/output.txt";
 
-function logOutput() {
-  timestamp = new Date().toISOString();
+if (process.env.MODE === "writer") {
+  const randomString = randomUUID();
 
-  console.log(`${timestamp}: ${randomString}`);
+  function logOutput() {
+    const timestamp = new Date().toISOString();
+    const line = `${timestamp}: ${randomString}`;
+
+    fs.appendFileSync(logFile, `${line}\n`);
+    console.log(line);
+  }
+
+  logOutput();
+  setInterval(logOutput, 5000);
+
+} else {
+  const server = http.createServer((req, res) => {
+    res.end(fs.readFileSync(logFile, "utf8"));
+  });
+
+  server.listen(3000, "0.0.0.0");
 }
-
-logOutput();
-
-setInterval(logOutput, 5000);
-
-const server = http.createServer((req, res) => {
-  res.end(`${timestamp}: ${randomString}`);
-});
-
-server.listen(3000, "0.0.0.0");
