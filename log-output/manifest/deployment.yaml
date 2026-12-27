@@ -15,11 +15,12 @@ spec:
     spec:
       volumes:
         - name: shared-log
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: shared-pvc
 
       containers:
         - name: log-writer
-          image: log-output:1.10
+          image: log-output:1.11
           imagePullPolicy: IfNotPresent
           env:
             - name: MODE
