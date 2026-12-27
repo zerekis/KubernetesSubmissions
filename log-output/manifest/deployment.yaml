@@ -30,7 +30,7 @@ spec:
               mountPath: /app/files
 
         - name: log-reader
-          image: log-output:1.10
+          image: log-output:1.11
           imagePullPolicy: IfNotPresent
           env:
             - name: MODE

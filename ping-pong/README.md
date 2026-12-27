@@ -1,6 +1,6 @@
 # Ping-pong
 A simple Node.js application that responds to GET requests
-with "pong" and an increasing counter stored in memory.
+with "pong" and an increasing counter stored in a file on a PersistentVolume.
 
 ## Build Docker image
 docker build -t ping-pong:1.11 .

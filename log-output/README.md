@@ -8,7 +8,7 @@ docker build -t log-output:1.11 .
 ## Deploy to Kubernetes
 k3d image import log-output:1.11 -c k3s-default
 
-kubectl apply -f deployment.yaml
+kubectl apply -f manifest/
 
 ## View application logs
 kubectl get pods -l app=log-output
