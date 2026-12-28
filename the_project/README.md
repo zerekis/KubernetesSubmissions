@@ -60,3 +60,7 @@ The Service now uses ClusterIP, and the application is accessible at http://loca
 The Todo App fetches and displays a random image from Picsum.
 The image is available at `/image` and is cached for 10 minutes.
 The cached image is stored in the persistent volume at `/app/files`.
+
+## Exercise 1.13: The project, step 7
+
+Added a todo input limited to 140 characters, a Send button, and a list of hardcoded todos.

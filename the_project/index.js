@@ -58,6 +58,20 @@ response.end(`
     <p>Todo app server is running</p>
     <img src="/image" alt="Random picture" width="480">
     <p>DevOps with Kubernetes 2026</p>
+
+    <input
+      type="text"
+      maxlength="140"
+      placeholder="Enter a new todo (max 140 characters)"
+    >
+    <button type="button">Send</button>
+
+    <h2>Todos</h2>
+    <ul>
+      <li>Learn Kubernetes basics</li>
+      <li>Deploy application to cluster</li>
+      <li>Configure persistent volumes</li>
+    </ul>
   </div>
 `);
 });
