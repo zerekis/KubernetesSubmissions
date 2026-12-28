@@ -17,3 +17,4 @@ My solutions for the University of Helsinki DevOps with Kubernetes course.
 - [1.9.](https://github.com/zerekis/KubernetesSubmissions/tree/1.9/ping-pong)
 - [1.10.](https://github.com/zerekis/KubernetesSubmissions/tree/1.10/log-output)
 - [1.11.](https://github.com/zerekis/KubernetesSubmissions/tree/1.11/persistent-volume)
+- [1.12.](https://github.com/zerekis/KubernetesSubmissions/tree/1.12/the_project)

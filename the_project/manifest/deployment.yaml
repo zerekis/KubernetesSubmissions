@@ -19,9 +19,14 @@ spec:
         app: todo-app
 
     spec:
+      volumes:
+        - name: shared-storage
+          persistentVolumeClaim:
+            claimName: shared-pvc
+
       containers:
         - name: todo-app
-          image: todo-app:1.5
+          image: todo-app:1.12
           imagePullPolicy: Never
 
           env:
@@ -32,3 +37,7 @@ spec:
             - name: http
               containerPort: 3000
               protocol: TCP
+
+          volumeMounts:
+            - name: shared-storage
+              mountPath: /app/files

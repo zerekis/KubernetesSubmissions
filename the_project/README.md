@@ -54,3 +54,9 @@ http://localhost:8082/
 
 Replaced NodePort with Ingress to access the Todo App.
 The Service now uses ClusterIP, and the application is accessible at http://localhost:8081/.
+
+## Exercise 1.12
+
+The Todo App fetches and displays a random image from Picsum.
+The image is available at `/image` and is cached for 10 minutes.
+The cached image is stored in the persistent volume at `/app/files`.
