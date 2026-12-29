@@ -4,8 +4,6 @@ const fs = require("node:fs");
 
 const logFile = "/app/files/output.txt";
 
-const counterFile = "/app/files/counter.txt";
-
 if (process.env.MODE === "writer") {
   const randomString = randomUUID();
 
@@ -22,8 +20,18 @@ if (process.env.MODE === "writer") {
 
 } else {
   const server = http.createServer((req, res) => {
-  const counter = fs.existsSync(counterFile) ? fs.readFileSync(counterFile, "utf8") : 0;
-  res.end(fs.readFileSync(logFile, "utf8") + `Ping / Pongs: ${counter}`);
+    http.get("http://ping-pong-svc:2345/pings", (response) => {
+      let counter = "";
+
+      response.on("data", (chunk) => counter += chunk);
+
+      response.on("end", () => {
+        res.end(fs.readFileSync(logFile, "utf8") + `Ping / Pongs: ${counter}`);
+      });
+    }).on("error", () => {
+      res.writeHead(500);
+      res.end("Could not connect to ping-pong");
+    });
   });
 
   server.listen(3000, "0.0.0.0");
