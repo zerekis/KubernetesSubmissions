@@ -64,3 +64,10 @@ The cached image is stored in the persistent volume at `/app/files`.
 ## Exercise 1.13: The project, step 7
 
 Added a todo input limited to 140 characters, a Send button, and a list of hardcoded todos.
+
+## Exercise 2.2: The project, step 8
+Added a separate todo-backend service. 
+Todo App gets and displays todos from the backend. 
+New todos can be created using the form.
+
+Application: http://localhost:8081/todo

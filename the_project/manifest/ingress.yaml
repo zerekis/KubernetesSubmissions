@@ -20,3 +20,18 @@ spec:
                 name: todo-app-svc
                 port:
                   number: 1234
+          - path: /todos
+            pathType: Prefix
+            backend:
+              service:
+                name: todo-backend-svc
+                port:
+                  number: 2345
+
+          - path: /image
+            pathType: Prefix
+            backend:
+              service:
+                name: todo-app-svc
+                port:
+                  number: 1234

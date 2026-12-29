@@ -21,4 +21,5 @@ My solutions for the University of Helsinki DevOps with Kubernetes course.
 - [1.13.](https://github.com/zerekis/KubernetesSubmissions/tree/1.13/the_project)
 
 ### Chapter 3
-- [2.1](https://github.com/zerekis/KubernetesSubmissions/tree/2.1/log-output)
+- [2.1.](https://github.com/zerekis/KubernetesSubmissions/tree/2.1/log-output)
+- [2.2.](https://github.com/zerekis/KubernetesSubmissions/tree/2.2/todo-backend)

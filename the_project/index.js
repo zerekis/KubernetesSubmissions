@@ -38,42 +38,55 @@ const server = http.createServer(async (request, response) => {
 
       response.writeHead(200, {
         'Content-Type': 'image/jpeg',
-      'Cache-Control': 'no-store'
-    });
+        'Cache-Control': 'no-store'
+      });
+
       response.end(image);
     } catch {
       response.writeHead(500);
       response.end('Image unavailable');
     }
+
     return;
   }
 
-  response.writeHead(200, {
-    'Content-Type': 'text/html; charset=utf-8'
-  });
+  try {
+    const result = await fetch('http://todo-backend-svc:2345/todos');
 
-response.end(`
-  <div style="text-align: center;">
-    <h1>Todo App</h1>
-    <p>Todo app server is running</p>
-    <img src="/image" alt="Random picture" width="480">
-    <p>DevOps with Kubernetes 2026</p>
+    const todos = await result.json();
 
-    <input
-      type="text"
-      maxlength="140"
-      placeholder="Enter a new todo (max 140 characters)"
-    >
-    <button type="button">Send</button>
+    response.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8'
+    });
 
-    <h2>Todos</h2>
-    <ul>
-      <li>Learn Kubernetes basics</li>
-      <li>Deploy application to cluster</li>
-      <li>Configure persistent volumes</li>
-    </ul>
-  </div>
-`);
+    response.end(`
+      <div style="text-align: center;">
+        <h1>Todo App</h1>
+        <p>Todo app server is running</p>
+        <img src="/image" alt="Random picture" width="480">
+        <p>DevOps with Kubernetes 2026</p>
+
+        <form action="/todos" method="POST">
+          <input
+            type="text"
+            name="todo"
+            maxlength="140"
+            placeholder="Enter a new todo (max 140 characters)"
+            required
+          >
+          <button type="submit">Send</button>
+        </form>
+
+        <h2>Todos</h2>
+        <ul>
+          ${todos.map(todo => `<li>${todo}</li>`).join('')}
+        </ul>
+      </div>
+    `);
+  } catch {
+    response.writeHead(502);
+    response.end('Todo backend unavailable');
+  }
 });
 
 server.listen(port, '0.0.0.0', () => {

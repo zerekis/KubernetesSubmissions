@@ -39,3 +39,8 @@ The containers share an emptyDir volume.
 Log output and Ping-pong now share a PersistentVolume through a PVC.
 Log output reads the Ping / Pongs counter from the shared volume
 and displays it together with the timestamp and UUID.
+
+
+## Exercise 2.1: Connecting pods
+Gets the Ping Pong counter through HTTP GET /pings instead of reading a shared counter file.
+Uses a shared volume between containers for the log file.

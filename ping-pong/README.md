@@ -15,3 +15,6 @@ curl http://localhost:8081/pingpong
 ## Exercise 1.11
 The Ping-pong counter is stored in a file on a PersistentVolume.
 The counter is preserved when the Pod restarts.
+
+## Exercise 2.1: Connecting pods
+Added GET /pings endpoint to return the current Ping Pong counter.
