@@ -44,3 +44,9 @@ and displays it together with the timestamp and UUID.
 ## Exercise 2.1: Connecting pods
 Gets the Ping Pong counter through HTTP GET /pings instead of reading a shared counter file.
 Uses a shared volume between containers for the log file.
+
+## Exercise 2.3: namespace
+kubectl get pods -l app=log-output -n exercises
+kubectl logs -f deployment/log-output -n exercises
+
+Moved Log output to the `exercises` namespace.

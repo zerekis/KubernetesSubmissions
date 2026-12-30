@@ -18,3 +18,10 @@ The counter is preserved when the Pod restarts.
 
 ## Exercise 2.1: Connecting pods
 Added GET /pings endpoint to return the current Ping Pong counter.
+
+## Exercise 2.2: namespace
+Moved Ping-pong to the `exercises` namespace.
+
+docker build -t ping-pong:2.1 .
+k3d image import ping-pong:2.1 -c k3s-default
+
