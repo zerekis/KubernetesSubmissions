@@ -71,3 +71,6 @@ Todo App gets and displays todos from the backend.
 New todos can be created using the form.
 
 Application: http://localhost:8081/todo
+
+## Exercise 2.4: The project, step 9
+Moved Todo App resources to the `project` namespace.
