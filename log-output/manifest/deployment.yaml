@@ -18,6 +18,9 @@ spec:
         - name: shared-log
           persistentVolumeClaim:
             claimName: shared-pvc
+        - name: config-volume
+          configMap:
+            name: log-output-config
 
       containers:
         - name: log-writer
@@ -31,13 +34,20 @@ spec:
               mountPath: /app/files
 
         - name: log-reader
-          image: log-output:1.11
+          image: log-output:2.5
           imagePullPolicy: IfNotPresent
           env:
             - name: MODE
               value: reader
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-config
+                  key: MESSAGE
           volumeMounts:
             - name: shared-log
               mountPath: /app/files
+            - name: config-volume
+              mountPath: /app/config
           ports:
             - containerPort: 3000

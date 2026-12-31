@@ -26,7 +26,13 @@ if (process.env.MODE === "writer") {
       response.on("data", (chunk) => counter += chunk);
 
       response.on("end", () => {
-        res.end(fs.readFileSync(logFile, "utf8") + `Ping / Pongs: ${counter}`);
+        const fileContent = fs.readFileSync("/app/config/information.txt", "utf8");
+        res.end(
+          `file content: ${fileContent}\n` +
+          `env variable: MESSAGE=${process.env.MESSAGE}\n` +
+          fs.readFileSync(logFile, "utf8") +
+          `Ping / Pongs: ${counter}`
+        );
       });
     }).on("error", () => {
       res.writeHead(500);
