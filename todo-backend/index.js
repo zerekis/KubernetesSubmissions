@@ -1,6 +1,7 @@
 const http = require('node:http');
 
-const port = Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT);
+const host = process.env.HOST;
 const todos = [];
 
 const server = http.createServer(async (request, response) => {
@@ -39,6 +40,6 @@ const server = http.createServer(async (request, response) => {
   response.end('Not found');
 });
 
-server.listen(port, '0.0.0.0', () => {
+server.listen(port, host, () => {
   console.log(`Server started in port ${port}`);
 });

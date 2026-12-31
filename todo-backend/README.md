@@ -8,3 +8,6 @@ Created a backend service for storing todos in memory.
 
 ## Exercise 2.4: The project, step 9
 Moved Todo Backend resources to the `project` namespace.
+
+## Exercise 2.6: The project, step 10
+Moved application configuration to environment variables.

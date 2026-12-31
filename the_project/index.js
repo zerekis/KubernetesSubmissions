@@ -1,12 +1,16 @@
 const http = require('node:http');
 const fs = require('node:fs/promises');
 
-const port = Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT);
+const host = process.env.HOST;
 
-const imageDir = '/app/files/todo-app';
+const imageDir = process.env.IMAGE_DIR;
 const imagePath = `${imageDir}/image.jpg`;
 const markerPath = `${imageDir}/old-image-shown`;
-const cacheTime = 10 * 60 * 1000;
+const cacheTime = Number(process.env.CACHE_TIME_MS);
+
+const imageUrl = process.env.IMAGE_URL;
+const todoBackendUrl = process.env.TODO_BACKEND_URL;
 
 async function getImage() {
   await fs.mkdir(imageDir, { recursive: true });
@@ -19,7 +23,7 @@ async function getImage() {
     if (file && !oldShown) {
       await fs.writeFile(markerPath, '');
     } else {
-      const result = await fetch('https://picsum.photos/1200');
+      const result = await fetch(imageUrl);
 
       if (!result.ok) throw new Error('Image download failed');
 
@@ -51,7 +55,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   try {
-    const result = await fetch('http://todo-backend-svc:2345/todos');
+    const result = await fetch(todoBackendUrl);
 
     const todos = await result.json();
 
@@ -89,6 +93,6 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(port, '0.0.0.0', () => {
+server.listen(port, host, () => {
   console.log(`Server started in port ${port}`);
 });

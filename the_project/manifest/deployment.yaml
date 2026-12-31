@@ -33,7 +33,16 @@ spec:
           env:
             - name: PORT
               value: "3000"
-
+            - name: HOST
+              value: "0.0.0.0"
+            - name: IMAGE_URL
+              value: "https://picsum.photos/1200"
+            - name: TODO_BACKEND_URL
+              value: "http://todo-backend-svc:2345/todos"
+            - name: IMAGE_DIR
+              value: "/app/files/todo-app"
+            - name: CACHE_TIME_MS
+              value: "600000"
           ports:
             - name: http
               containerPort: 3000

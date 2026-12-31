@@ -74,3 +74,6 @@ Application: http://localhost:8081/todo
 
 ## Exercise 2.4: The project, step 9
 Moved Todo App resources to the `project` namespace.
+
+## Exercise 2.6: The project, step 10
+Moved application configuration to environment variables.
