@@ -18,3 +18,6 @@ Replaced in-memory todo storage with PostgreSQL.
 PostgreSQL runs as a StatefulSet with one replica and persistent storage.
 The backend reads and saves todos in the PostgreSQL database.
 The database password is supplied through a Kubernetes Secret.
+
+## Exercise 2.9: The project, step 12
+Added a CronJob that runs every hour and creates a todo with a random Wikipedia article URL.
