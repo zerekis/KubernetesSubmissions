@@ -11,3 +11,10 @@ Moved Todo Backend resources to the `project` namespace.
 
 ## Exercise 2.6: The project, step 10
 Moved application configuration to environment variables.
+
+## Exercise 2.8: The project, step 11
+
+Replaced in-memory todo storage with PostgreSQL.
+PostgreSQL runs as a StatefulSet with one replica and persistent storage.
+The backend reads and saves todos in the PostgreSQL database.
+The database password is supplied through a Kubernetes Secret.

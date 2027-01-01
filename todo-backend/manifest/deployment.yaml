@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: todo-backend:2.2
+          image: todo-backend:2.8
           imagePullPolicy: Never
 
           env:
@@ -30,6 +30,20 @@ spec:
               value: "3000"
             - name: HOST
               value: "0.0.0.0"
+            - name: DB_HOST
+              value: postgres-svc
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: todoapp
+            - name: DB_USER
+              value: todo
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+
           ports:
             - name: http
               containerPort: 3000
